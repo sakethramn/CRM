@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal internship documents, certificates, reports, and unrelated files
+*.pdf
+*.docx
+*.pptx
+*.jpeg
+*.jpg
+*.png
+company website old.txt
+source codes for demonstration/

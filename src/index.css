@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   THEME DESIGN SYSTEM — Mahivar INC. CRM
+   Light Mode: Clean White, Deep Slate Text, Red Accent (#dc2626 / #b8960c)
+   Dark Mode: Sleek Dark Glassmorphism (#020617), Glowing Accents
+═══════════════════════════════════════════════════════ */
+
+:root {
+  /* ── LIGHT MODE (Default root variables when not .dark) ── */
+  --bg-app:          #f8fafc;
+  --bg-sidebar:      #ffffff;
+  --bg-header:       rgba(255, 255, 255, 0.85);
+  --bg-card:         #ffffff;
+  --bg-card-hover:   #f1f5f9;
+  --bg-input:        #ffffff;
+  --bg-modal:        #ffffff;
+
+  --border-color:    #e2e8f0;
+  --border-hover:    #cbd5e1;
+
+  --text-main:       #0f172a;
+  --text-secondary:  #334155;
+  --text-muted:      #64748b;
+  --text-subtle:     #94a3b8;
+
+  --shadow-card:     0 2px 10px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --shadow-popover:  0 10px 30px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  --accent-red:      #dc2626;
+  --accent-gold:     #b8960c;
+
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+}
+
+html.dark {
+  /* ── DARK MODE (.dark class on <html>) ── */
+  --bg-app:          #020617;
+  --bg-sidebar:      rgba(15, 23, 42, 0.8);
+  --bg-header:       rgba(15, 23, 42, 0.75);
+  --bg-card:         rgba(15, 23, 42, 0.65);
+  --bg-card-hover:   rgba(30, 41, 59, 0.6);
+  --bg-input:        rgba(15, 23, 42, 0.85);
+  --bg-modal:        #0f172a;
+
+  --border-color:    rgba(255, 255, 255, 0.08);
+  --border-hover:    rgba(255, 255, 255, 0.18);
+
+  --text-main:       #f8fafc;
+  --text-secondary:  #cbd5e1;
+  --text-muted:      #94a3b8;
+  --text-subtle:     #64748b;
+
+  --shadow-card:     0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-popover:  0 12px 40px rgba(0, 0, 0, 0.55);
+
+  --accent-red:      #ef4444;
+  --accent-gold:     #e8b020;
+
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════════════════ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY CLASSES & COMPONENTS
+═══════════════════════════════════════════════════════ */
+@layer components {
+  /* Glass header & sidebar */
+  .glass {
+    background-color: var(--bg-header);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--border-color);
+  }
+
+  /* Cards */
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .metric-card {
+    @apply card relative overflow-hidden transition-all duration-200;
+  }
+  .metric-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center gap-2 px-4 py-2.5 text-white text-sm font-semibold
+           rounded-xl transition-all duration-200 shadow-md hover:-translate-y-0.5 active:translate-y-0;
+    background: linear-gradient(135deg, #e02020 0%, #cc1a1a 100%);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  }
+
+  .btn-secondary {
+    @apply flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+  }
+  .btn-secondary:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-card-hover);
+  }
+
+  .btn-danger {
+    @apply flex items-center gap-2 px-4 py-2.5 text-rose-500 text-sm font-medium rounded-xl transition-all duration-200 border border-rose-500/30;
+    background-color: rgba(244, 63, 94, 0.08);
+  }
+  .btn-danger:hover {
+    background-color: rgba(244, 63, 94, 0.16);
+  }
+
+  /* Input fields */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500/30;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+  }
+  .input-field:focus {
+    border-color: var(--accent-red);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* Sidebar items */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer w-full text-left;
+    color: var(--text-muted);
+  }
+  .sidebar-item-active {
+    background-color: rgba(220, 38, 38, 0.1);
+    color: var(--accent-red);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    font-weight: 600;
+  }
+  .sidebar-item-inactive:hover {
+    background-color: var(--bg-card-hover);
+    color: var(--text-main);
+  }
+
+  /* Tables */
+  .table-header {
+    @apply text-xs font-semibold uppercase tracking-wider px-4 py-3;
+    color: var(--text-muted);
+  }
+  .table-cell {
+    @apply px-4 py-4 text-sm;
+    color: var(--text-secondary);
+  }
+  .table-row {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.15s ease;
+  }
+  .table-row:hover {
+    background-color: var(--bg-card-hover);
+  }
+}
+
+/* Animations */
+.animate-fade-in { animation: fadeIn 0.25s ease-in-out; }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
